@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: file-studio
+    runtime: docker
+    plan: free
+    healthCheckPath: /healthz
+    envVars:
+      - key: API_KEYS
+        sync: false
+      - key: SIGNING_SECRET
+        generateValue: true
+      - key: PUBLIC_URL
+        sync: false
+      - key: FILE_TTL_HOURS
+        value: "24"

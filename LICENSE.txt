@@ -1,0 +1,20 @@
+COMMERCIAL SOFTWARE LICENSE — File Studio plugin
+
+Copyright (c) the Seller. All rights reserved.
+
+By purchasing this product you receive a non-exclusive, non-transferable license to:
+1. Install and run the software on servers you control, for your own business and for your own clients.
+2. Rebrand it (name, logo, colors, texts, translations) under your own brand or your client's brand, and remove the original branding.
+3. Modify the source code for your own deployments.
+
+You may NOT:
+1. Resell, sublicense, redistribute or publish the source code or a modified copy of it (including on marketplaces, code repositories or file-sharing sites), whether free or paid.
+2. Sell the source code as a "template" or "script", or offer it as a competing product to developers.
+
+Offering the running software as a hosted service to your clients (SaaS, agency retainer, subscription) is allowed.
+
+The software is provided "as is", without warranty of any kind. The Seller is not liable for any damage, data loss or lost profits arising from its use. You are responsible for compliance with the laws that apply to your use (data protection, anti-spam and e-mail marketing rules, electronic signatures, invoicing and tax requirements).
+
+Third-party components keep their own licenses: Flask, Jinja2, Werkzeug (BSD-3), requests (Apache-2.0), ReportLab (BSD), psycopg (LGPL-3), gunicorn (MIT), DejaVu fonts (see app/static/fonts/DEJAVU-LICENSE.txt).
+
+This text is a template and is not legal advice. Have it reviewed by a lawyer for your jurisdiction.
