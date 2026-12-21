@@ -106,3 +106,14 @@ def test_mindus_adapter(tmp_path, monkeypatch):
     app = Flask(__name__); ft.register_download_route(app)
     url = r["download_url"].replace("https://m.test", "")
     assert app.test_client().get(url).data[:4] == b"%PDF"
+
+
+def test_public_url_autodetected_behind_proxy(tmp_path):
+    from filestudio.config import Settings
+    from filestudio.server import create_app
+    s = Settings(storage_dir=str(tmp_path), api_keys="a:K", signing_secret="x")
+    c = create_app(s).test_client()
+    r = c.post("/tools/create_document", headers={"Authorization": "Bearer K", "X-Forwarded-Proto": "https",
+               "X-Forwarded-Host": "me-filestudio.hf.space"}, base_url="http://internal:7860",
+               json={"content": "a", "format": "md"})
+    assert r.json["result"]["download_url"].startswith("https://me-filestudio.hf.space/files/")

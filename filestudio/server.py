@@ -5,6 +5,7 @@ import json
 import time
 from collections import defaultdict, deque
 
+from werkzeug.middleware.proxy_fix import ProxyFix
 from flask import Flask, Response, jsonify, render_template_string, request, send_file
 
 from . import __version__
@@ -30,6 +31,7 @@ def create_app(settings=None):
     app = Flask(__name__)
     app.config["MAX_CONTENT_LENGTH"] = (s.max_file_mb + 10) * 1024 * 1024
     app.studio = studio
+    app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1, x_proto=1, x_host=1)  # derrière le proxy HF : https correct
     hits = defaultdict(deque)
 
     def auth():
@@ -49,6 +51,12 @@ def create_app(settings=None):
                 eu = re.sub(r"[^\w.@-]", "", request.headers.get("X-End-User", ""))[:64]
                 return (f"{label}:{eu}" if eu else label), None
         return None, (jsonify(error="Invalid or missing API key."), 401)
+
+    @app.before_request
+    def autodetect_public_url():
+        # Si PUBLIC_URL n'est pas défini, on utilise l'adresse réellement appelée (https grâce à ProxyFix).
+        if not s.public_url and request.host and not request.host.startswith(("127.", "localhost")):
+            s.public_url = request.host_url.rstrip("/")
 
     @app.after_request
     def sec(r):
